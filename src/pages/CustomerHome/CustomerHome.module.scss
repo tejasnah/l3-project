@@ -1,0 +1,14 @@
+@use '../../styles/variables' as *;
+
+.CustomerHome{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    background-color:$background;
+    min-height: 100vh;
+
+    .SelectAll{
+        padding: 0.5rem;
+    }
+}

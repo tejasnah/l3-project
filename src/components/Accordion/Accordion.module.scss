@@ -1,0 +1,35 @@
+@use '../../styles/variables' as *;
+
+.Accordion {
+    background-color: $form-background;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    padding: 0.5rem;
+
+    &:hover .Table{
+        display: block;
+    }
+
+    .Heading{
+        display: flex;
+        justify-content: space-between;
+    }
+    .Table{
+        display: none;
+        width: 100%;
+
+        thead{
+            width: 100%;
+            text-align: center;
+        }
+        td{
+            text-align: center;
+            padding: 0.25rem;
+            border-right: 1px solid $secondary-color;
+            border-bottom: 1px solid $secondary-color;
+        }
+    }
+    
+}

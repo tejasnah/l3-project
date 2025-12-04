@@ -1,0 +1,20 @@
+@use '../../styles/variables' as *;
+
+.Button{
+    color: $btnText;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    border: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease-in;
+    
+    &.hover{
+        transform: scale(105%);
+    }
+}
+.Primary{
+    background-color: $accent;
+}
+.Secondary{
+    background-color: $success-color;
+}

@@ -1,0 +1,9 @@
+@use '../../styles/variables' as *; 
+
+.LoginPage{
+    display: grid;
+    place-items: center;
+
+    min-height: 100vh;
+    background-color: $background;
+}
