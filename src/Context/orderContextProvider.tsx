@@ -3,34 +3,35 @@ import type { Supplier } from "../components/Accordion/Accordion.types";
 import { MedicineContext } from "./orderContext";
 
 export const MedicineContextProvider = ({children}:PropsWithChildren) => {
-  const [suppliers, setSuppliers] = useState<Supplier[]>();
+  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
 
   function checkSuppliers(newSupplier: Supplier) {
-    if (suppliers) {
-      const index = suppliers.findIndex((supplier) => {
-        supplier.id === newSupplier.id;
-      });
-      if (index === -1) {
-        suppliers.push(newSupplier);
-        setSuppliers(suppliers);
-      } else {
-        const medicines = suppliers[index].medicines;
-        const medicineIndex = medicines.findIndex(medicine=>{
-            medicine.id===newSupplier.medicines[0].id
-        })
-        if(medicineIndex===-1){
-            medicines.push(newSupplier.medicines[0])
-            suppliers[index].medicines = medicines
-            setSuppliers(suppliers)
-        }
-        else{
-            medicines.splice(medicineIndex,1)
-            suppliers[index].medicines = medicines
-            setSuppliers(suppliers)
-        }
-      }
+    const medicine = newSupplier.medicines[0];
+    const suppliersCopy = suppliers.map(supplier => ({ ...supplier, medicines: supplier.medicines ? [...supplier.medicines] : [] }));
+
+    const index = suppliersCopy.findIndex(supplier => supplier.id === newSupplier.id);
+
+    if (index === -1) {
+      suppliersCopy.push({ id: newSupplier.id, name: newSupplier.name, medicines: [medicine] });
+      setSuppliers(suppliersCopy);
+      return;
     }
+
+    const medicines = suppliersCopy[index].medicines || [];
+    const medicineIndex = medicines.findIndex(medicine => medicine.id === medicine.id);
+
+    if (medicineIndex === -1) {
+      medicines.push(medicine);
+      suppliersCopy[index].medicines = medicines;
+      setSuppliers(suppliersCopy);
+      return;
+    }
+    medicines.splice(medicineIndex, 1);
+
+    suppliersCopy[index].medicines = medicines;
+    setSuppliers(suppliersCopy);
   }
+
   return (
     <MedicineContext.Provider value={{orders:suppliers,setMedicines:checkSuppliers}}>
       {children}

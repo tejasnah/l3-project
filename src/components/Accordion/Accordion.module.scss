@@ -5,31 +5,90 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(16,24,40,0.06);
+    transition: box-shadow 160ms ease, transform 160ms ease;
 
-    padding: 0.5rem;
-
-    &:hover .Table{
-        display: block;
+    &:hover {
+        box-shadow: 0 4px 16px rgba(16,24,40,0.12);
+        transform: translateY(-2px);
     }
 
     .Heading{
         display: flex;
         justify-content: space-between;
-    }
-    .Table{
-        display: none;
-        width: 100%;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
 
-        thead{
-            width: 100%;
-            text-align: center;
+        h3{
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: $primary-color;
         }
-        td{
-            text-align: center;
-            padding: 0.25rem;
-            border-right: 1px solid $secondary-color;
-            border-bottom: 1px solid $secondary-color;
+
+        svg{
+            transition: transform 220ms cubic-bezier(.2,.9,.2,1), opacity 120ms;
+            opacity: 0.85;
+            transform: rotate(0deg);
         }
     }
-    
+
+    .Table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.5rem;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 260ms ease, opacity 200ms ease;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &.open {
+        .Table{
+            max-height: 800px; 
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .Heading svg{
+            transform: rotate(180deg);
+        }
+    }
+
+    .Table thead{
+        background: rgba($secondary-color, 0.06);
+    }
+
+    .Table th, .Table td{
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid rgba($secondary-color, 0.12);
+        font-size: 0.95rem;
+        color: $text;
+    }
+
+    .Table thead th{
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: lighten($text, 20%);
+        border-bottom: 2px solid rgba($secondary-color, 0.14);
+    }
+
+    .Table tbody tr:nth-child(even){
+        background: rgba($secondary-color, 0.02);
+    }
+
+    .Table tbody tr:hover{
+        background: rgba($secondary-color, 0.04);
+    }
+
+    .Table td:last-child{
+        text-align: center;
+        width: 80px;
+    }
+
 }

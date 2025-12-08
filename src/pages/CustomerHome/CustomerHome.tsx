@@ -17,10 +17,14 @@ const CustomerHome = ()=>{
         <div className={styles.CustomerHome}>
         {displayModal && <Modal toggleModal={toggleDisplayModal}/>}
         <Header toggleModal={toggleDisplayModal}/>
-        <label className={styles.SelectAll}><Input type="checkbox"/> Select All</label>
-        {projectData.map(supplier=>{
-            return <Accordion key={supplier.id} {...supplier}/>
-        })}
+        <div className={styles.Content}>
+            <label className={styles.SelectAll}><Input type="checkbox"/> Select All</label>
+            <div className={styles.AccordionList}>
+                {projectData.map(supplier=>{
+                    return <Accordion key={supplier.id} {...supplier}/>
+                })}
+            </div>
+        </div>
         </div>
     )
 }
